@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML 预览实验室</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img id="mark" width="32" height="32" src="mark.svg" alt="">
+      <h1>预览实验室</h1>
+      <a id="next" href="detail/?from=lab#report">测试跳转 <span>↗</span></a>
+    </header>
+    <section class="sky" aria-label="Canvas 动画">
+      <canvas id="orbit" aria-label="行星沿椭圆轨道运动"></canvas>
+      <div class="controls">
+        <div class="caption"><i></i> CANVAS 2D</div>
+        <h2>行星轨道</h2>
+        <button id="toggle" type="button">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path id="symbol" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/>
+          </svg>
+          <span>暂停</span>
+        </button>
+        <label>速度
+          <input type="range" id="speed" min="0.25" max="3" step="0.25" value="1">
+          <output id="rate" for="speed">1×</output>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="tests-title">
+      <div class="row">
+        <h2 id="tests-title">浏览器自检</h2>
+        <output id="score" aria-live="polite">检测中</output>
+        <button class="plain" id="again" type="button">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+            <path d="M13 7a5.3 5.3 0 1 0-.4 3.4M13 3v4H9"/>
+          </svg>重新检测
+        </button>
+      </div>
+      <ul id="checks"></ul>
+      <noscript>请允许 JavaScript 运行后重试。</noscript>
+    </section>
+
+    <section class="panel" aria-labelledby="form-title">
+      <div class="row">
+        <h2 id="form-title">交互测试</h2>
+        <a href="planets.json" download="planets.json" id="download">下载 JSON <span>↓</span></a>
+      </div>
+      <form id="form">
+        <label>行星名称
+          <input id="name" name="name" required maxlength="24" placeholder="输入名称" autocomplete="off">
+        </label>
+        <label>颜色
+          <select id="color" name="color">
+            <option value="#ff9661">珊瑚橙</option>
+            <option value="#77d7c8">薄荷绿</option>
+            <option value="#b693ff">紫罗兰</option>
+          </select>
+        </label>
+        <button class="primary">保存</button>
+      </form>
+      <p id="saved" role="status">保存到本地后，刷新页面可恢复上次选择。</p>
+    </section>
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">确认保存</h2>
+      <p id="question"></p>
+      <form method="dialog">
+        <button value="cancel">取消</button>
+        <button class="primary" value="ok">确认</button>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

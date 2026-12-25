@@ -1,0 +1,20 @@
+{
+  "displayName": "HTML Preview Live",
+  "description": "Run HTML, scripts and network requests in a live split browser beside your code.",
+  "beside": "Open Preview to the Side",
+  "open": "Open Preview",
+  "external": "Open in External Browser",
+  "url": "Preview a Server URL to the Side…",
+  "refresh": "Reload Live Previews",
+  "stop": "Stop Preview Servers",
+  "demo": "Open Interactive Demo",
+  "engine": "Browser to use the next time a preview opens.",
+  "engineAuto": "Use the integrated browser when available, otherwise a Webview.",
+  "engineWebview": "Always show the page inside a sandboxed Webview.",
+  "liveReload": "When to refresh previews. Stop and reopen a preview to apply changes to this setting.",
+  "change": "After edits, including unsaved changes in open text files.",
+  "save": "After files change on disk. Only serve saved files.",
+  "off": "Do not inject the live reload script. Reload using the browser.",
+  "delay": "Milliseconds to wait after the last edit before reloading.",
+  "root": "Site root relative to the workspace folder, e.g. public. Leave empty to use the workspace folder. Use ${fileDirname} to always use the HTML file's folder. Stop and reopen previews after changing this setting."
+}

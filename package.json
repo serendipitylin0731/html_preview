@@ -1,0 +1,201 @@
+{
+  "name": "html-preview-live",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "1.0.0",
+  "publisher": "serendipitylin0731",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/serendipitylin0731/html_preview.git"
+  },
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "html",
+    "live preview",
+    "browser",
+    "split",
+    "预览"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "htmlPreview.openBeside",
+        "title": "%beside%",
+        "category": "HTML Preview",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "htmlPreview.open",
+        "title": "%open%",
+        "category": "HTML Preview"
+      },
+      {
+        "command": "htmlPreview.openExternal",
+        "title": "%external%",
+        "category": "HTML Preview",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "htmlPreview.openUrl",
+        "title": "%url%",
+        "category": "HTML Preview"
+      },
+      {
+        "command": "htmlPreview.refresh",
+        "title": "%refresh%",
+        "category": "HTML Preview",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "htmlPreview.stop",
+        "title": "%stop%",
+        "category": "HTML Preview",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "htmlPreview.demo",
+        "title": "%demo%",
+        "category": "HTML Preview"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "htmlPreview.openBeside",
+          "when": "editorLangId == html || resourceFilename =~ /\\.html?$/i",
+          "group": "navigation@1"
+        },
+        {
+          "command": "htmlPreview.openExternal",
+          "when": "editorLangId == html || resourceFilename =~ /\\.html?$/i",
+          "group": "htmlPreview@2"
+        },
+        {
+          "command": "htmlPreview.refresh",
+          "when": "activeWebviewPanelId == htmlPreview.page",
+          "group": "navigation@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "htmlPreview.openBeside",
+          "when": "!explorerResourceIsFolder && resourceFilename =~ /\\.html?$/i",
+          "group": "navigation@3"
+        },
+        {
+          "command": "htmlPreview.openExternal",
+          "when": "!explorerResourceIsFolder && resourceFilename =~ /\\.html?$/i",
+          "group": "navigation@4"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "htmlPreview.openBeside",
+          "when": "editorLangId == html || resourceFilename =~ /\\.html?$/i",
+          "group": "navigation@99"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "htmlPreview.openBeside",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorTextFocus && (editorLangId == html || resourceFilename =~ /\\.html?$/i)"
+      }
+    ],
+    "configuration": {
+      "title": "HTML Preview",
+      "properties": {
+        "htmlPreview.engine": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "webview"
+          ],
+          "enumDescriptions": [
+            "%engineAuto%",
+            "%engineWebview%"
+          ],
+          "default": "auto",
+          "description": "%engine%"
+        },
+        "htmlPreview.liveReload": {
+          "type": "string",
+          "enum": [
+            "onChange",
+            "onSave",
+            "off"
+          ],
+          "enumDescriptions": [
+            "%change%",
+            "%save%",
+            "%off%"
+          ],
+          "default": "onChange",
+          "description": "%liveReload%"
+        },
+        "htmlPreview.reloadDelay": {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 5000,
+          "default": 350,
+          "description": "%delay%"
+        },
+        "htmlPreview.root": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "%root%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "test": "npm run compile && node --test test/browser.test.cjs test/server.test.cjs",
+    "test:vscode": "npm run compile && node test/vscode.cjs",
+    "package": "vsce package --skip-license --githubBranch main --out html-preview-live.vsix"
+  },
+  "dependencies": {
+    "mime": "3.0.0",
+    "ws": "8.23.0"
+  },
+  "devDependencies": {
+    "@types/mime": "3.0.4",
+    "@types/node": "20.19.43",
+    "@types/vscode": "1.90.0",
+    "@types/ws": "8.18.2",
+    "@vscode/vsce": "4.1.1",
+    "playwright": "1.65.1",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.23"
+    }
+  }
+}

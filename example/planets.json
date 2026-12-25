@@ -1,0 +1,5 @@
+[
+  { "name": "水星", "period": 88 },
+  { "name": "金星", "period": 225 },
+  { "name": "地球", "period": 365 }
+]
