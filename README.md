@@ -2,13 +2,15 @@
 
 在 VS Code 中一边写 HTML，一边操作右侧的网页。支持 JavaScript、表单、网络请求、资源加载和编辑后自动刷新。
 
+**[下载 HTML Preview Live 1.0.0 安装包](https://github.com/serendipitylin0731/html_preview/raw/main/releases/html-preview-live-1.0.0.vsix)** · [查看兼容性实测](docs/verification.md)
+
 ![VS Code 分屏实测，左侧是 HTML 编辑器，右侧是可交互的演示页](docs/split-preview.png)
 
 ## 安装与使用
 
 需要 **VS Code 桌面版 1.90 或更高版本**。只在信任网页及其脚本时运行预览。
 
-1. 在扩展视图的 **…** 菜单中选择 **从 VSIX 安装…**，选择 `html-preview-live.vsix`。也可以运行 `code --install-extension ./html-preview-live.vsix`。
+1. 在扩展视图的 **…** 菜单中选择 **从 VSIX 安装…**，选择下载的 `.vsix`。已克隆仓库时也可以运行 `code --install-extension ./releases/html-preview-live-1.0.0.vsix`。
 2. 打开 `.html` 或 `.htm` 文件，点击编辑器右上角的预览按钮。也可以先按 **Ctrl+K**，松开后按 **V**。macOS 使用 **⌘K** 再按 **V**。
 3. 在右侧点击、输入、跳转，或在左侧修改代码。默认停止输入 350 毫秒后刷新。需要结束时，点击状态栏的 **HTML Preview** 停止服务器。
 

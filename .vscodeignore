@@ -5,6 +5,7 @@ src/**
 test/**
 test-results/**
 docs/**
+releases/**
 tsconfig.json
 .gitignore
 *.vsix
@@ -12,5 +13,4 @@ tsconfig.json
 node_modules/mime/cli.js
 node_modules/mime/CHANGELOG.md
 node_modules/mime/README.md
-
 node_modules/ws/README.md

@@ -189,10 +189,13 @@ async function run(engine) {
 
     const quickInput = ui.locator('.quick-input-widget:visible input:visible').first();
     async function command(name) {
+      await stop.waitFor({ state: 'hidden' });
       await editor.click();
+      await ui.locator('.monaco-editor.focused').first().waitFor();
       await ui.keyboard.press('F1');
       await quickInput.fill('>HTML Preview: ' + name);
-      await ui.locator('.quick-input-widget:visible .monaco-list-row').filter({ hasText: name }).first().click();
+      await ui.locator('.quick-input-widget:visible .monaco-list-row.focused').filter({ hasText: name }).first().waitFor();
+      await quickInput.press('Enter');
     }
     if (process.platform === 'linux' && native) {
       await command('Open in External Browser');
@@ -212,6 +215,7 @@ async function run(engine) {
       report('external browser handoff and interaction in a fresh Chromium profile');
     }
     await command('Preview a Server URL to the Side');
+    await ui.locator('.quick-input-widget:visible input[placeholder="http://localhost:5173/"]').waitFor();
     await quickInput.fill(backend.origin + '/site');
     await quickInput.press('Enter');
     const website = await until('backend site', () => documents().find(p => p.url() === backend.origin + '/site'));

@@ -1,6 +1,7 @@
 node_modules/
 out/
 *.vsix
+!releases/html-preview-live-*.vsix
 .vscode-test/
 test-results/
 .DS_Store
